@@ -1,0 +1,315 @@
+{
+	"info": {
+		"_postman_id": "emsigner-gateway-collection",
+		"name": "eMudhra Gateway Collection",
+		"description": "Collection for testing eMudhra eSignature Gateway API.\n\n**IMPORTANT:** Run requests in order:\n1. First run 'Step 1: Generate Parameters'\n2. Then run 'Step 2: Send to Gateway'",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+	},
+	"item": [
+		{
+			"name": "Step 1: Generate Parameters",
+			"event": [
+				{
+					"listen": "prerequest",
+					"script": {
+						"exec": [
+							"// Clear any previous forge cache to ensure fresh load",
+							"pm.globals.unset('forgeLib');"
+						],
+						"type": "text/javascript"
+					}
+				},
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"// =============================================",
+							"// eMudhra Gateway - Parameter Generation Script",
+							"// =============================================",
+							"",
+							"// Get forge library from response",
+							"var forgeScript = pm.response.text();",
+							"eval(forgeScript);",
+							"pm.globals.set('forgeLib', forgeScript);",
+							"",
+							"console.log('\\n========== FORGE LOADED ==========');",
+							"",
+							"// 1. Your JSON Request (customize this)",
+							"var requestData = {",
+							"    \"Name\": \"AMIT\",",
+							"    \"FileType\": \"PDF\",",
+							"    \"SignatureMode\": \"12\",",
+							"    \"AuthenticationMode\": \"1\",",
+							"    \"SelectPage\": \"ALL\",",
+							"    \"SignaturePosition\": \"Bottom-Right\",",
+							"    \"PagelevelCoordinates\": \"\",",
+							"    \"AuthToken\": pm.environment.get(\"authToken\") || \"e29598c3-d2a7-4785-965a-cfd583f3d0a5\",",
+							"    \"File\": pm.environment.get(\"base64PDF\") || \"JVBERi0xLjQKMSAwIG9iago8PAovVHlwZSAvQ2F0YWxvZwovUGFnZXMgMiAwIFIKPj4KZW5kb2JqCjIgMCBvYmoKPDwKL1R5cGUgL1BhZ2VzCi9LaWRzIFszIDAgUl0KL0NvdW50IDEKL01lZGlhQm94IFswIDAgNjEyIDc5Ml0KPj4KZW5kb2JqCjMgMCBvYmoKPDwKL1R5cGUgL1BhZ2UKL1BhcmVudCAyIDAgUgovUmVzb3VyY2VzIDw8Ci9Gb250IDw8Ci9GMSAKPDwKL1R5cGUgL0ZvbnQKL1N1YnR5cGUgL1R5cGUxCi9CYXNlRm9udCAvSGVsdmV0aWNhCj4+Cj4+Cj4+Ci9Db250ZW50cyA0IDAgUgo+PgplbmRvYmoKNCAwIG9iago8PAovTGVuZ3RoIDQ0Cj4+CnN0cmVhbQpCVAovRjEgMjQgVGYKMTAwIDcwMCBUZAooVGVzdCBQREYpIFRqCkVUCmVuZHN0cmVhbQplbmRvYmoKeHJlZgowIDUKMDAwMDAwMDAwMCA2NTUzNSBmIAowMDAwMDAwMDA5IDAwMDAwIG4gCjAwMDAwMDAwNTggMDAwMDAgbiAKMDAwMDAwMDE0OCAwMDAwMCBuIAowMDAwMDAwMzUyIDAwMDAwIG4gCnRyYWlsZXIKPDwKL1NpemUgNQovUm9vdCAxIDAgUgo+PgpzdGFydHhyZWYKNDQ2CiUlRU9G\",",
+							"    \"SUrl\": pm.environment.get(\"successUrl\") || \"https://yourapp.com/emSigner/emSignerResponse\",",
+							"    \"FUrl\": pm.environment.get(\"failureUrl\") || \"https://yourapp.com/emSigner/emSignerResponse\",",
+							"    \"CUrl\": pm.environment.get(\"cancelUrl\") || \"https://yourapp.com/emSigner/emSignerResponse\",",
+							"    \"ReferenceNumber\": generateReferenceNumber()",
+							"};",
+							"",
+							"// 2. The eMudhra Public Certificate",
+							"var certificatePEM = `-----BEGIN CERTIFICATE-----",
+							"MIIFsjCCBJqgAwIBAgIEAMuC0zANBgkqhkiG9w0BAQsFADCBkDELMAkGA1UEBhMC",
+							"SU4xKjAoBgNVBAoTIWVNdWRocmEgQ29uc3VtZXIgU2VydmljZXMgTGltaXRlZDEd",
+							"MBsGA1UECxMUQ2VydGlmeWluZyBBdXRob3JpdHkxNjA0BgNVBAMTLWUtTXVkaHJh",
+							"IFN1YiBDQSBmb3IgQ2xhc3MgMiBPcmdhbmlzYXRpb24gMjAxNDAeFw0xNjEyMjIx",
+							"MTIwNDVaFw0xOTEyMjIxMTIwNDVaMIHDMQswCQYDVQQGEwJJTjERMA8GA1UEChMI",
+							"dGVzdCBkc2MxDTALBgNVBAsTBHRlc3QxDzANBgNVBBETBjU2MDEwMzESMBAGA1UE",
+							"CBMJS2FybmF0YWthMUkwRwYDVQQFE0A4MWQ3Y2M2OWQ1N2E4ZThlY2ZmODcwNGYx",
+							"M2ExYTQ2NTAyNjBmM2VjNGFhMjVkMDM1NTZlNDczYjRlMDMzMzNkMSIwIAYDVQQD",
+							"ExlDbGFzcyAyIE9yZ2FuaXphdGlvbiB0ZXN0MIIBIjANBgkqhkiG9w0BAQEFAAOC",
+							"AQ8AMIIBCgKCAQEAwcNc1kIYjZasb4H5GtTqMn25ACMVxATVzUKOmsgzulOXv6Ni",
+							"dCWhIKBD99eYYitB6SwY9yjZeEtHVCzl3hI0UVpObPNps0QuEIGkBVSxUI7TYBdF",
+							"MMdkdg23RR7fJVQX4YJryYLKmUcmUWYVrXM2NT1lI6xn1+b9WQy12FEcOsZPX+F0",
+							"ESVkIm4gShZActDcvdKRgqVQdH4QyrWWKEIEBgtgnkp43Ci5c5RfNRR5bZglgEcR",
+							"UyxBrdKBG3z5oFAYlaWqsvo5vmx7ywrtB2utxztvvGTo33VRZ4C8QNdnRAKSSxDw",
+							"ULDt/wpObhLigcUEewQ+Sqbo8Jt2DMFn0kvsrwIDAQABo4IB3TCCAdkwEwYDVR0j",
+							"BAwwCoAIRmEOFIWWCMAwHQYDVR0OBBYEFKdvqM2YjTTRHjm7wOe5TSfpdkG8MA4G",
+							"A1UdDwEB/wQEAwIGwDAfBgNVHREEGDAWgRR0ZXN0ZHNjQGUtbXVkaHJhLmNvbTAd",
+							"BgNVHSUEFjAUBggrBgEFBQcDBAYIKwYBBQUHAwIwgYwGA1UdIASBhDCBgTAtBgZg",
+							"gmRkAgIwIzAhBggrBgEFBQcCAjAVGhNDbGFzcyAyIENlcnRpZmljYXRlMFAGB2CC",
+							"ZGQBCAIwRTBDBggrBgEFBQcCARY3aHR0cDovL3d3dy5lLW11ZGhyYS5jb20vcmVw",
+							"b3NpdG9yeS9jcHMvZS1NdWRocmFfQ1BTLnBkZjB7BggrBgEFBQcBAQRvMG0wJAYI",
+							"KwYBBQUHMAGGGGh0dHA6Ly9vY3NwLmUtbXVkaHJhLmNvbTBFBggrBgEFBQcwAoY5",
+							"aHR0cDovL3d3dy5lLW11ZGhyYS5jb20vcmVwb3NpdG9yeS9jYWNlcnRzL0MyT1ND",
+							"QTIwMTQuY3J0MEcGA1UdHwRAMD4wPKA6oDiGNmh0dHA6Ly93d3cuZS1tdWRocmEu",
+							"Y29tL3JlcG9zaXRvcnkvY3Jscy9DMk9TQ0EyMDE0LmNybDANBgkqhkiG9w0BAQsF",
+							"AAOCAQEAHYaMyQ43qsoARFLVQig1A7Qr6DcRZ+wbktvmgepZjt8zTWIU++UER2zJ",
+							"kDHGsX6drk98iE7pvpjkfPF5bcSCitgTGdigE69LmtO0re82ROHQau/H1upHPGUq",
+							"Mcraj9UQkx90VAzRpNx2xrASwdvyxn5KX0sVPDpZZN1Ee5EBdknRXXB+Ag6rEqUG",
+							"hWS8DXFqaZx6ukZ0g0ie07p4adm8mIatIZq8MlA8rJJ1eGi+aSzWZyLlLk+GflFL",
+							"CMLiub+C7ADNO7iUjC3X6LbwmFkfgUrlmYM5wzGir14Avhc9sMrcTDavxbBuZ2wu",
+							"6++Ny7OMaRr/KAYZbZU0SbVdsB71ig==",
+							"-----END CERTIFICATE-----`;",
+							"",
+							"// Helper: Generate reference number like .NET",
+							"function generateReferenceNumber() {",
+							"    var now = new Date();",
+							"    var year = now.getFullYear();",
+							"    var month = String(now.getMonth() + 1).padStart(2, '0');",
+							"    var day = String(now.getDate()).padStart(2, '0');",
+							"    var hours = String(now.getHours()).padStart(2, '0');",
+							"    var minutes = String(now.getMinutes()).padStart(2, '0');",
+							"    var seconds = String(now.getSeconds()).padStart(2, '0');",
+							"    var ms = String(now.getMilliseconds()).padStart(3, '0') + '000';",
+							"    return year + month + day + hours + minutes + seconds + ms;",
+							"}",
+							"",
+							"// 3. Generate 256-bit AES Session Key (32 bytes)",
+							"function generateSessionKey() {",
+							"    return CryptoJS.lib.WordArray.random(32);",
+							"}",
+							"",
+							"// 4. AES ECB Encryption with PKCS7 padding",
+							"function encryptAES_ECB(data, key) {",
+							"    var encrypted = CryptoJS.AES.encrypt(data, key, {",
+							"        mode: CryptoJS.mode.ECB,",
+							"        padding: CryptoJS.pad.Pkcs7",
+							"    });",
+							"    return encrypted.ciphertext.toString(CryptoJS.enc.Base64);",
+							"}",
+							"",
+							"// 5. SHA256 Hash",
+							"function generateSHA256(text) {",
+							"    return CryptoJS.SHA256(text).toString(CryptoJS.enc.Base64);",
+							"}",
+							"",
+							"// 6. RSA Encryption using forge",
+							"function encryptRSA(sessionKeyWordArray, certPEM) {",
+							"    var cert = forge.pki.certificateFromPem(certPEM);",
+							"    var publicKey = cert.publicKey;",
+							"    var keyBytes = CryptoJS.enc.Latin1.stringify(sessionKeyWordArray);",
+							"    var encrypted = publicKey.encrypt(keyBytes, 'PKCS1v1_5');",
+							"    return forge.util.encode64(encrypted);",
+							"}",
+							"",
+							"// =============================================",
+							"// MAIN EXECUTION",
+							"// =============================================",
+							"",
+							"console.log('\\n========== GENERATING PARAMETERS ==========');",
+							"",
+							"// Generate session key",
+							"var sessionKey = generateSessionKey();",
+							"var sessionKeyBase64 = sessionKey.toString(CryptoJS.enc.Base64);",
+							"console.log('Session Key (Base64):', sessionKeyBase64);",
+							"pm.environment.set('sessionKey', sessionKeyBase64);",
+							"",
+							"// Convert request to JSON string",
+							"var jsonRequest = JSON.stringify(requestData);",
+							"console.log('Reference Number:', requestData.ReferenceNumber);",
+							"pm.environment.set('jsonRequest', jsonRequest);",
+							"pm.environment.set('referenceNumber', requestData.ReferenceNumber);",
+							"",
+							"// PARAMETER 1: RSA encrypt the session key",
+							"var parameter1 = encryptRSA(sessionKey, certificatePEM);",
+							"console.log('\\nParameter1 Length:', parameter1.length);",
+							"pm.environment.set('Parameter1', parameter1);",
+							"",
+							"// PARAMETER 2: AES encrypt the JSON request",
+							"var jsonBytes = CryptoJS.enc.Latin1.parse(jsonRequest);",
+							"var parameter2 = encryptAES_ECB(jsonBytes, sessionKey);",
+							"console.log('Parameter2 Length:', parameter2.length);",
+							"pm.environment.set('Parameter2', parameter2);",
+							"",
+							"// PARAMETER 3: SHA256 hash, then AES encrypt",
+							"var hashBase64 = generateSHA256(jsonRequest);",
+							"var hashBytes = CryptoJS.enc.Base64.parse(hashBase64);",
+							"var parameter3 = encryptAES_ECB(hashBytes, sessionKey);",
+							"console.log('Parameter3 Length:', parameter3.length);",
+							"pm.environment.set('Parameter3', parameter3);",
+							"",
+							"console.log('\\n===========================================');",
+							"console.log('SUCCESS! Parameters stored in environment.');",
+							"console.log('Now run \"Step 2: Send to Gateway\"');",
+							"console.log('===========================================');"
+						],
+						"type": "text/javascript"
+					}
+				}
+			],
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "https://cdn.jsdelivr.net/npm/node-forge@1.3.1/dist/forge.min.js",
+					"protocol": "https",
+					"host": [
+						"cdn",
+						"jsdelivr",
+						"net"
+					],
+					"path": [
+						"npm",
+						"node-forge@1.3.1",
+						"dist",
+						"forge.min.js"
+					]
+				},
+				"description": "Step 1: Downloads forge library and generates all 3 encrypted parameters. Run this FIRST before sending to gateway."
+			},
+			"response": []
+		},
+		{
+			"name": "Step 2: Send to Gateway",
+			"event": [
+				{
+					"listen": "prerequest",
+					"script": {
+						"exec": [
+							"// Verify parameters exist",
+							"var p1 = pm.environment.get('Parameter1');",
+							"var p2 = pm.environment.get('Parameter2');",
+							"var p3 = pm.environment.get('Parameter3');",
+							"",
+							"if (!p1 || !p2 || !p3) {",
+							"    console.error('ERROR: Parameters not found!');",
+							"    console.error('Please run \"Step 1: Generate Parameters\" first.');",
+							"    throw new Error('Parameters not generated. Run Step 1 first.');",
+							"}",
+							"",
+							"console.log('\\n========== SENDING TO GATEWAY ==========');",
+							"console.log('Parameter1 Length:', p1.length);",
+							"console.log('Parameter2 Length:', p2.length);",
+							"console.log('Parameter3 Length:', p3.length);",
+							"console.log('Reference:', pm.environment.get('referenceNumber'));"
+						],
+						"type": "text/javascript"
+					}
+				},
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"pm.test('Response received', function () {",
+							"    pm.response.to.have.status(200);",
+							"});",
+							"",
+							"console.log('\\n========== RESPONSE INFO ==========');",
+							"console.log('Status:', pm.response.status);",
+							"console.log('Size:', pm.response.responseSize, 'bytes');",
+							"console.log('Content-Type:', pm.response.headers.get('Content-Type'));",
+							"console.log('\\n=== Check \"Preview\" tab to see the eMudhra page ===');"
+						],
+						"type": "text/javascript"
+					}
+				}
+			],
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/x-www-form-urlencoded"
+					}
+				],
+				"body": {
+					"mode": "urlencoded",
+					"urlencoded": [
+						{
+							"key": "Parameter1",
+							"value": "{{Parameter1}}",
+							"type": "text"
+						},
+						{
+							"key": "Parameter2",
+							"value": "{{Parameter2}}",
+							"type": "text"
+						},
+						{
+							"key": "Parameter3",
+							"value": "{{Parameter3}}",
+							"type": "text"
+						}
+					]
+				},
+				"url": {
+					"raw": "https://demogateway-core.emsigner.com/Secure/index",
+					"protocol": "https",
+					"host": [
+						"demogateway-core",
+						"emsigner",
+						"com"
+					],
+					"path": [
+						"Secure",
+						"index"
+					]
+				},
+				"description": "Step 2: Sends the pre-generated parameters to eMudhra gateway. Run Step 1 first!"
+			},
+			"response": []
+		}
+	],
+	"event": [
+		{
+			"listen": "prerequest",
+			"script": {
+				"type": "text/javascript",
+				"exec": [
+					""
+				]
+			}
+		},
+		{
+			"listen": "test",
+			"script": {
+				"type": "text/javascript",
+				"exec": [
+					""
+				]
+			}
+		}
+	],
+	"variable": [
+		{
+			"key": "gatewayUrl",
+			"value": "https://demogateway-core.emsigner.com/Secure/index",
+			"type": "string"
+		}
+	]
+}

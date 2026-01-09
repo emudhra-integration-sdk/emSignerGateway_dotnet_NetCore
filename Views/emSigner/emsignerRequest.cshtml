@@ -1,0 +1,49 @@
+﻿@{
+    ViewData["Title"] = "emSignerRequest";
+    Layout = null;
+}
+@model emsignerGatewayNetcore.model.emSignerRequest
+
+<!DOCTYPE html>
+<html>
+<head>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"]</title>
+</head>
+<body>
+
+    <div style="text-align: center; padding: 50px; font-family: Arial, sans-serif;">
+        <h2>Redirecting to emSigner Gateway...</h2>
+        <p style="font-size: 18px; color: #333;">Please wait while we redirect you to the signing portal.</p>
+    </div>
+
+    @using (Html.BeginForm(null, null, FormMethod.Post, new
+    {
+        @action = "https://demogateway-core.emsigner.com/Secure/index",
+
+
+
+
+
+
+
+
+
+
+        @id = "emSignerForm"
+    }))
+    {
+        @Html.HiddenFor(model => model.Parameter1)
+        @Html.HiddenFor(model => model.Parameter2)
+        @Html.HiddenFor(model => model.Parameter3)
+    }
+
+    <script type="text/javascript" src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script>
+        $(document).ready(function () {
+            // Auto-submit the form to redirect directly
+            $('#emSignerForm')[0].submit();
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,288 @@
+# ===============================================
+# eMudhra Signer Gateway Integration
+# Multi-Language .gitignore
+# ===============================================
+
+# ===============================================
+# SECURITY - Never commit these!
+# ===============================================
+*.cer
+*.pem
+*.key
+*.pfx
+certificate.*
+*authtoken*
+*AuthToken*
+appsettings.Production.json
+.env
+.env.local
+.env.production
+secrets.json
+config.production.*
+
+# ===============================================
+# .NET Core
+# ===============================================
+[Bb]in/
+[Oo]bj/
+[Ll]og/
+[Ll]ogs/
+
+# Visual Studio
+.vs/
+*.suo
+*.user
+*.userosscache
+*.sln.docstates
+*.userprefs
+
+# Build results
+[Dd]ebug/
+[Dd]ebugPublic/
+[Rr]elease/
+[Rr]eleases/
+x64/
+x86/
+[Aa]rm/
+[Aa]rm64/
+bld/
+[Ww][Ii][Nn]32/
+
+# NuGet
+*.nupkg
+*.snupkg
+**/packages/*
+!**/packages/build/
+
+# ===============================================
+# Node.js / JavaScript
+# ===============================================
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+package-lock.json
+yarn.lock
+.npm
+.eslintcache
+
+# Build outputs
+dist/
+build/
+*.bundle.js
+
+# ===============================================
+# Python
+# ===============================================
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+venv/
+ENV/
+env/
+*.egg
+*.egg-info/
+dist/
+build/
+pip-log.txt
+pip-delete-this-directory.txt
+
+# Jupyter Notebook
+.ipynb_checkpoints
+
+# ===============================================
+# Java
+# ===============================================
+*.class
+*.jar
+*.war
+*.ear
+*.nar
+hs_err_pid*
+target/
+.gradle/
+build/
+.classpath
+.project
+.settings/
+
+# Maven
+pom.xml.tag
+pom.xml.releaseBackup
+pom.xml.versionsBackup
+dependency-reduced-pom.xml
+
+# ===============================================
+# PHP
+# ===============================================
+vendor/
+composer.lock
+.phpunit.result.cache
+
+# ===============================================
+# Ruby
+# ===============================================
+*.gem
+*.rbc
+/.bundle/
+/vendor/bundle
+/lib/bundler/man/
+.rvmrc
+Gemfile.lock
+
+# ===============================================
+# Go
+# ===============================================
+*.exe
+*.exe~
+*.dll
+*.so
+*.dylib
+*.test
+*.out
+go.work
+
+# ===============================================
+# Rust
+# ===============================================
+target/
+Cargo.lock
+**/*.rs.bk
+
+# ===============================================
+# Operating System
+# ===============================================
+# Windows
+Thumbs.db
+Thumbs.db:encryptable
+ehthumbs.db
+ehthumbs_vista.db
+Desktop.ini
+$RECYCLE.BIN/
+
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+._*
+
+# Linux
+*~
+.directory
+.Trash-*
+
+# ===============================================
+# IDEs
+# ===============================================
+# Visual Studio Code
+.vscode/
+*.code-workspace
+
+# JetBrains (IntelliJ, PyCharm, WebStorm, etc.)
+.idea/
+*.iml
+*.ipr
+*.iws
+out/
+
+# Eclipse
+.metadata
+tmp/
+*.tmp
+*.bak
+*.swp
+*~.nib
+local.properties
+
+# ===============================================
+# Documentation Build
+# ===============================================
+_site/
+.sass-cache/
+.jekyll-cache/
+.jekyll-metadata
+docs/_build/
+
+# ===============================================
+# Testing
+# ===============================================
+coverage/
+.nyc_output/
+*.lcov
+test-results/
+*.log
+
+# ===============================================
+# Temporary Files
+# ===============================================
+*.tmp
+*.temp
+*.cache
+*.pid
+*.seed
+*.pid.lock
+
+# ===============================================
+# Project Specific
+# ===============================================
+# Sample/Test PDFs with real signatures
+*signed*.pdf
+*test_signed*.pdf
+
+# Downloaded signed documents
+downloads/
+signed-documents/
+
+# Local test certificates (keep example.cer in repo)
+!example.cer
+!test-certificate.cer
+
+# Request JSON files with real data
+/Request/*_production.json
+/Request/*_real.json
+
+# Session data
+sessions/
+.sessions/
+
+# ===============================================
+# Database
+# ===============================================
+*.sqlite
+*.sqlite3
+*.db
+*.db-shm
+*.db-wal
+
+# ===============================================
+# Logs
+# ===============================================
+*.log
+logs/
+*.log.*
+npm-debug.log
+yarn-error.log
+lerna-debug.log
+
+# ===============================================
+# Backup Files
+# ===============================================
+*.bak
+*.backup
+*.old
+*_backup
+*_old
+
+# ===============================================
+# Archives
+# ===============================================
+*.zip
+*.tar.gz
+*.rar
+*.7z
+
+# But keep example/documentation archives
+!examples/*.zip
+!docs/*.zip

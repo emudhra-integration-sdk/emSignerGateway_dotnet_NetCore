@@ -1,0 +1,11 @@
+﻿{
+  "AuthToken": "",
+  "File": "W3snRG9jdW1lbnROYW1lJzonTmFtZTEnLCdEb2N1bWVudFVSTCc6J2h0dHA6Ly9sb2NhbGhvc3Q6NTIzMjIvZU1zZWN1cmUvU2lnbmVyR2F0ZXdheS9lU2lnblJlc3BvbnNlJywnRG9jdW1lbnRIYXNoJzonMDI5NDg5M2JlOTA2MmZhODJiOGRiODJkNGI1NTFlYjJjMzA4MTExYjVmZTNiNTQ1NGFhM2E5YmMzMjRlY2ZjZid9XQ==",
+  "ReferenceNumber": "",
+  "FileType": "HASH",
+  "SUrl": "https://localhost:44350/emSigner/emSignerResponse",
+  "FUrl": "https://localhost:44350/emSigner/emSignerResponse",
+  "CUrl": "https://localhost:44350/emSigner/emSignerResponse",
+  "Documentdetails": "[{'DocumentName':'Name1','DocumentURL':'http://localhost:52322/eMsecure/SignerGateway/eSignResponse','DocumentHash':'0294893be9062fa82b8db82d4b551eb2c308111b5fe3b5454aa3a9bc324ecfcf'}]",
+  "SignatureMode": "2"
+}

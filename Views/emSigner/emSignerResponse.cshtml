@@ -1,0 +1,94 @@
+﻿@{
+    ViewData["Title"] = "emSigner Response";
+}
+@model emsignerGatewayNetcore.model.emSignerResponse
+
+<link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+
+<style>
+    body {
+        background: linear-gradient(135deg, #e3f2fd, #bbdefb);
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        min-height: 100vh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+    }
+
+    .card {
+        box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        border: none;
+        border-radius: 15px;
+        padding: 30px;
+        text-align: center;
+        background-color: #fff;
+        width: 500px;
+    }
+
+        .card h2 {
+            font-weight: 600;
+            margin-bottom: 15px;
+        }
+
+    .success-icon {
+        color: #28a745;
+        font-size: 60px;
+        margin-bottom: 20px;
+    }
+
+    .error-icon {
+        color: #dc3545;
+        font-size: 60px;
+        margin-bottom: 20px;
+    }
+
+    .btn-download {
+        background-color: #007bff;
+        border: none;
+        padding: 12px 30px;
+        color: #fff;
+        border-radius: 8px;
+        font-size: 16px;
+        transition: 0.3s;
+    }
+
+        .btn-download:hover {
+            background-color: #0056b3;
+            transform: scale(1.05);
+        }
+
+    .error-message {
+        color: #dc3545;
+        font-weight: 500;
+        margin-top: 10px;
+    }
+</style>
+
+<div class="card">
+    @if (Model.Status == emsignerGatewayNetcore.model.Status.Success)
+    {
+        <div>
+            <i class="fa-solid fa-circle-check success-icon"></i>
+            <h2>Document Signed Successfully!</h2>
+            <p>Your document has been digitally signed using emSigner.</p>
+            @using (Html.BeginForm("DownloadPDF", "emSigner", FormMethod.Post))
+            {
+                <button type="submit" class="btn-download">
+                    <i class="fa-solid fa-file-pdf"></i> Download PDF
+                </button>
+            }
+        </div>
+    }
+    else
+    {
+        <div>
+            <i class="fa-solid fa-triangle-exclamation error-icon"></i>
+            <h2>Signature Failed</h2>
+            <p class="error-message">@Model.ErrorMessage</p>
+            <a href="javascript:history.back()" class="btn btn-secondary mt-3">
+                <i class="fa-solid fa-arrow-left"></i> Try Again
+            </a>
+        </div>
+    }
+</div>
